@@ -1,0 +1,31 @@
+{
+  "name": "SPFx 1.20.0 - Nexus Homepage",
+  "image": "m365pnp/spfx:1.20.0",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "editorconfig.editorconfig",
+        "dbaeumer.vscode-eslint",
+        "msjsdiag.debugger-for-chrome",
+        "ms-vscode.vscode-typescript-next"
+      ],
+      "settings": {
+        "editor.formatOnSave": true,
+        "editor.tabSize": 2
+      }
+    }
+  },
+  "forwardPorts": [4321, 35729],
+  "portsAttributes": {
+    "4321": {
+      "label": "SPFx Dev Server",
+      "onAutoForward": "notify"
+    },
+    "35729": {
+      "label": "Live Reload",
+      "onAutoForward": "silent"
+    }
+  },
+  "postCreateCommand": "npm install",
+  "remoteUser": "node"
+}
